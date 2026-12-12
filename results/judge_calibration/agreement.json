@@ -1,0 +1,23 @@
+{
+ "judge_vs_blind_binary": {
+  "agreement": 0.915,
+  "kappa": 0.736
+ },
+ "auto_vs_blind_binary": {
+  "agreement": 0.83,
+  "kappa": 0.465
+ },
+ "judge_vs_auto_binary": {
+  "agreement": 0.771,
+  "kappa": 0.358
+ },
+ "judge_vs_blind_3way": {
+  "agreement": 0.915,
+  "kappa": 0.75
+ },
+ "n": 153,
+ "note": "stratified: 17 per arm (9 arms), up to 4 judge/auto disagreements oversampled per arm",
+ "blind_correct_rate": 0.837,
+ "judge_correct_rate": 0.765,
+ "auto_correct_rate": 0.771
+}

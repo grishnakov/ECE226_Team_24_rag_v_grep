@@ -1,0 +1,58 @@
+name: rag226rtx
+
+x-service: &service
+  init: true
+  ipc: host
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: 1
+            capabilities: [gpu]
+  logging:
+    driver: json-file
+    options: {max-size: 20m, max-file: "2"}
+
+x-env: &env
+  HF_HUB_OFFLINE: "1"
+  TRANSFORMERS_OFFLINE: "1"
+  VLLM_ENGINE_READY_TIMEOUT_S: "3600"
+  HF_HOME: /cache/huggingface
+  VLLM_CACHE_ROOT: /cache/vllm
+  TORCHINDUCTOR_CACHE_DIR: /cache/torchinductor
+  TRITON_CACHE_DIR: /cache/triton
+  CUDA_CACHE_PATH: /cache/cuda
+  FLASHINFER_WORKSPACE_BASE: /cache/flashinfer
+  VLLM_FLASHINFER_AUTOTUNE_CACHE_DIR: /cache/flashinfer-autotune
+
+services:
+  qwen27:
+    <<: *service
+    profiles: [qwen27]
+    image: vllm/vllm-openai:v0.34.0
+    container_name: rag-qwen27
+    ports: ["127.0.0.1:8101:8000"]
+    environment: *env
+    volumes:
+      - ${RAG_MODELS:?set RAG_MODELS}/Qwen3.8-27B-NVFP4:/models/m:ro
+      - ${RAG_CACHE:?set RAG_CACHE}/qwen27:/cache
+    command:
+      - '/models/m'
+      - '--served-model-name=qwen27'
+      - '--host=0.0.0.0'
+      - '--port=8000'
+      - '--max-model-len=131072'
+      - '--max-num-seqs=16'
+      - '--max-num-batched-tokens=8192'
+      - '--gpu-memory-utilization=0.48'
+      - '--kv-cache-dtype=fp8_e4m3'
+      - '--language-model-only'
+      - '--enable-prefix-caching'
+      - '--enable-prompt-tokens-details'
+      - '--reasoning-parser=qwen3'
+      - '--enable-auto-tool-choice'
+      - '--tool-call-parser=qwen3_coder'
+      - '--default-chat-template-kwargs={"enable_thinking":false}'
+      - '--speculative-config={"method":"mtp","num_speculative_tokens":3}'
+      - '--seed=0'

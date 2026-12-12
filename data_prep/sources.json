@@ -1,0 +1,202 @@
+[
+ {
+  "file": "manual.pdf",
+  "role": "main",
+  "title": "Ekrano GX / Cerbo GX / Nucleo GX Manual",
+  "revision": "Rev 42 - 10/2026",
+  "pages": 261,
+  "bytes": 30067499,
+  "sha256": "d0183fcaa0c0201b4eba58ffbb98920bdbc8bae3d50e5632d08d685a73fdba8a",
+  "url": "https://www.victronenergy.com/upload/documents/Cerbo_GX/140558-Ekrano_GX__Cerbo_GX__Nucleo_GX_Manual-pdf-en.pdf"
+ },
+ {
+  "file": "extra/multiplus-ii.pdf",
+  "role": "distractor",
+  "title": "MultiPlus-II 230V (MultiPlus-II / Quattro-II manual, doc 32424)",
+  "revision": "Rev 14 - 07/2026",
+  "pages": 48,
+  "bytes": 7950181,
+  "sha256": "e631d7de86305328bc547fbb175fe80b836355d218ea1f8d092ccbcae64f0c1c",
+  "url": "https://www.victronenergy.com/upload/documents/MultiPlus-II_230V/32424-MultiPlus-II___Quattro-II-pdf-en.pdf"
+ },
+ {
+  "file": "extra/quattro-aus.pdf",
+  "role": "distractor",
+  "title": "Quattro (with firmware xxxx400 or higher) Australia, 5k-15k 100/100A 230V",
+  "revision": "Rev 02 - 08/2026",
+  "pages": 55,
+  "bytes": 5209665,
+  "sha256": "a4458b65421abb0ed0a260172967eafffc9be04e48688bcd0d0ef0ed8eb18583",
+  "url": "https://www.victronenergy.com/upload/documents/Quattro_(AUS)/224580-Quattro_5k_8k_10k_15k_100-100A_230V_FW_xxxx4xx_Australia-pdf-en.pdf"
+ },
+ {
+  "file": "extra/smartsolar-mppt-vecan.pdf",
+  "role": "distractor",
+  "title": "MPPT solar charger manual: SmartSolar MPPT 150/70 up to 250/100 VE.Can",
+  "revision": "Rev 13 - 10/2026",
+  "pages": 79,
+  "bytes": 13872950,
+  "sha256": "ba8ff639c1b97713d8ceda2ede65c1d73115b4a5699ec64dd6fdeef63d4c1575",
+  "url": "https://www.victronenergy.com/upload/documents/Manual_SmartSolar_MPPT_150-70_up_to_250-100_VE.Can/29694-MPPT_solar_charger_manual-pdf-en.pdf"
+ },
+ {
+  "file": "extra/smartsolar-mppt-250-70.pdf",
+  "role": "distractor",
+  "title": "MPPT solar charger manual: SmartSolar MPPT 150/60 up to 250/70 (VE.Direct)",
+  "revision": "Rev 13 - 10/2026",
+  "pages": 75,
+  "bytes": 11189667,
+  "sha256": "4c94b3f3735091bce9bd7a611108a3d57ebdde192b938f16c730a386cf6bfb53",
+  "url": "https://www.victronenergy.com/upload/documents/Manual_SmartSolar_MPPT_150-60_up_to_250-70/29694-MPPT_solar_charger_manual-pdf-en.pdf"
+ },
+ {
+  "file": "extra/bmv-smartshunt.pdf",
+  "role": "distractor",
+  "title": "Manual - SmartShunt battery monitor (BMV and SmartShunt manual, doc 9172)",
+  "revision": "Rev 20 - 10/2026",
+  "pages": 49,
+  "bytes": 7254742,
+  "sha256": "29cefbf3fa73070b7b29aca7d1365768a6cbb3744f7865cc2e6ed7bb97cf334c",
+  "url": "https://www.victronenergy.com/upload/documents/SmartShunt/9172-Manual_BMV_and_SmartShunt-pdf-en.pdf"
+ },
+ {
+  "file": "extra/lynx-smart-bms-ng.pdf",
+  "role": "distractor",
+  "title": "Lynx Smart BMS NG Manual, 500A / 1000A (M10)",
+  "revision": "Rev 16 - 09/2026",
+  "pages": 60,
+  "bytes": 19079295,
+  "sha256": "0eac3061972ecc8d4d7312489b10d9c0ff57c2614caf1dcaa30d8966dd382fbd",
+  "url": "https://www.victronenergy.com/upload/documents/Lynx_Smart_BMS_NG/174679-Lynx_Smart_BMS_NG-pdf-en.pdf"
+ },
+ {
+  "file": "extra/lynx-shunt-vecan.pdf",
+  "role": "distractor",
+  "title": "Lynx Shunt VE.Can (M10)",
+  "revision": "Rev 03 - 10/2026",
+  "pages": 35,
+  "bytes": 10684204,
+  "sha256": "12acff8da54bd7dce2cabb20e70d95f72aa4a32586e5eff5f4a9fc6582b69106",
+  "url": "https://www.victronenergy.com/upload/documents/Lynx_Shunt_VE.Can_-_M10/182953-Lynx_Shunt_VE_Can__M10__Manual-pdf-en.pdf"
+ },
+ {
+  "file": "extra/lithium-smart-battery.pdf",
+  "role": "distractor",
+  "title": "Lithium Smart Battery Manual",
+  "revision": "rev 21 - 01/2026",
+  "pages": 45,
+  "bytes": 6401735,
+  "sha256": "190a3d6b0f28bc063e7786e70841997513949bd2e8d8cecbaf8ba7895fe5e2d0",
+  "url": "https://www.victronenergy.com/upload/documents/Lithium_Battery_Smart/15958-Manual_Lithium_Smart_Battery-pdf-en.pdf"
+ },
+ {
+  "file": "extra/smart-bms-cl-12-100.pdf",
+  "role": "distractor",
+  "title": "Smart BMS CL 12-100 Battery Management System",
+  "revision": "Rev 11 - 01/2026",
+  "pages": 20,
+  "bytes": 2742279,
+  "sha256": "d04b2a65fb9abc35c3c006e66a5754323c51065c810e112b0460e5259870495b",
+  "url": "https://www.victronenergy.com/upload/documents/Smart_BMS_CL_12-100/28949-Smart_BMS_-_Manual-en.pdf"
+ },
+ {
+  "file": "extra/orion-tr-smart.pdf",
+  "role": "distractor",
+  "title": "Orion-Tr Smart DC-DC Charger Isolated",
+  "revision": "Rev 15 - 11/2026",
+  "pages": 37,
+  "bytes": 4081465,
+  "sha256": "ba205f39bea7277835b64c6acef058ee0bd1969d1959e10ec46e3c4ba7e0dc27",
+  "url": "https://www.victronenergy.com/upload/documents/Orion-Tr_Smart_DC-DC_Charger_-_Isolated/34439-Orion-Tr_Smart_DC-DC_Charger-pdf-en.pdf"
+ },
+ {
+  "file": "extra/phoenix-inverter-smart.pdf",
+  "role": "distractor",
+  "title": "Inverter Smart Manual (Phoenix Inverter VE.Direct, Smart and SUN, doc 106668)",
+  "revision": "rev 04 - 10/2026",
+  "pages": 30,
+  "bytes": 4268209,
+  "sha256": "068798edf89bf0c3461bb898b51e128d1f85b6c3ffed776b33a2d2b5a21a909f",
+  "url": "https://www.victronenergy.com/upload/documents/Inverter_Smart/106668-Inverter_VE_Direct__Smart_and_SUN-pdf-en.pdf"
+ },
+ {
+  "file": "extra/blue-smart-charger.pdf",
+  "role": "distractor",
+  "title": "Blue Smart IP65 Charger 230V",
+  "revision": "Rev. 05 - 08/2025",
+  "pages": 66,
+  "bytes": 9310898,
+  "sha256": "88565c96f6ed10ccec13ee669dedf63dfb967e8e09f55c86043cad4da883a75c",
+  "url": "https://www.victronenergy.com/upload/documents/Blue_Smart_IP65_Charger_230V_manual/181363-Blue_Smart_Charger-pdf-en.pdf"
+ },
+ {
+  "file": "extra/ev-charging-station.pdf",
+  "role": "distractor",
+  "title": "Manual - EV Charging Station",
+  "revision": "rev 19 - 09/2026",
+  "pages": 55,
+  "bytes": 10697404,
+  "sha256": "635c80e7b613c66ef894bd71dfc78542907b928aef008df605b5dda8d5565774",
+  "url": "https://www.victronenergy.com/upload/documents/EV_Charging_Station/114524-EV_Charging_Station-pdf-en.pdf"
+ },
+ {
+  "file": "extra/energy-meters.pdf",
+  "role": "distractor",
+  "title": "Energy Meter Manual (EM540)",
+  "revision": "rev 07 - 09/2024",
+  "pages": 15,
+  "bytes": 13706300,
+  "sha256": "8dccee9d06eef80989e320325e47095eef8a98c5ffb487080c88dcb3e225bb93",
+  "url": "https://www.victronenergy.com/upload/documents/Energy_Meter_EM540/113406-Energy_Meters-pdf-en.pdf"
+ },
+ {
+  "file": "extra/multi-rs.pdf",
+  "role": "distractor",
+  "title": "Multi RS",
+  "revision": "Rev 01 - 10/2026",
+  "pages": 80,
+  "bytes": 13771742,
+  "sha256": "14bb97976fbf7162218cbe4698285f9d29644da3f3b8ad445a5c3d29e7bcc7a8",
+  "url": "https://www.victronenergy.com/upload/documents/Multi_RS_230V/209435-Multi_RS-pdf-en.pdf"
+ },
+ {
+  "file": "extra/inverter-rs-smart.pdf",
+  "role": "distractor",
+  "title": "Inverter RS Smart Solar",
+  "revision": "Rev 13 - 06/2026",
+  "pages": 62,
+  "bytes": 5715223,
+  "sha256": "01fd15f27ff2494b485417a1d2d55f96b899080da245cd1c2e31f805c8ba95f1",
+  "url": "https://www.victronenergy.com/upload/documents/Inverter_RS_Smart_Solar/11676-Inverter_RS_Smart_Solar-pdf-en.pdf"
+ },
+ {
+  "file": "extra/ve-bus-bms-v2.pdf",
+  "role": "distractor",
+  "title": "VE.Bus BMS V2 Product manual",
+  "revision": "Rev 07 - 06/2025",
+  "pages": 26,
+  "bytes": 9391506,
+  "sha256": "61f6322461507d8e643ab377142b5964f97f9d5dc8459f1714a3ed39580c6229",
+  "url": "https://www.victronenergy.com/upload/documents/VE.Bus_BMS_V2/111619-VE_Bus_BMS_V2_-_Manual-pdf-en.pdf"
+ },
+ {
+  "file": "extra/vrm-portal.pdf",
+  "role": "distractor",
+  "title": "VRM Portal manual",
+  "revision": "Rev 06 - 09/2026",
+  "pages": 93,
+  "bytes": 14694087,
+  "sha256": "d14982e017748371023ee4cbb5b99f0071d14b3c8d2a4f899d3f048317dc909e",
+  "url": "https://www.victronenergy.com/upload/documents/VRM_Portal_manual/122872-VRM_Portal_manual-pdf-en.pdf"
+ },
+ {
+  "file": "extra/victronconnect.pdf",
+  "role": "distractor",
+  "title": "VictronConnect app",
+  "revision": "Rev 24 - 10/2026",
+  "pages": 103,
+  "bytes": 21984973,
+  "sha256": "f038a48bb30d9631e9e1c71bcd2cb645d1230b9c71dda4dd22f26c4b2fa4b09c",
+  "url": "https://www.victronenergy.com/upload/documents/VictronConnect_app/8778-VictronConnect_app-pdf-en.pdf"
+ }
+]

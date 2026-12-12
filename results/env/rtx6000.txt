@@ -1,0 +1,60 @@
+2026-12-01T10:32:41-08:00
+Linux <host> 7.0.0-44-generic #44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+
+Tue Dec  1 10:32:41 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX PRO 6000 Blac...    Off |   00000000:01:00.0  On |                  Off |
+| 30%   49C    P8             44W /  300W |    2673MiB /  97887MiB |      6%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
+name, driver_version, memory.total [MiB], clocks.max.sm [MHz], clocks.max.memory [MHz], power.limit [W]
+NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition, 580.178.04, 97887 MiB, 3090 MHz, 14001 MHz, 300.00 W
+
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  32
+On-line CPU(s) list:                     0-31
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD Ryzen 9 9950X 16-Core Processor
+CPU family:                              26
+Model:                                   68
+Thread(s) per core:                      2
+Core(s) per socket:                      16
+Socket(s):                               1
+Stepping:                                0
+Frequency boost:                         enabled
+CPU max MHz:                             5756.4521
+CPU min MHz:                             624.1940
+Virtualization:                          AMD-V
+L1d cache:                               768 KiB (16 instances)
+L1i cache:                               512 KiB (16 instances)
+L2 cache:                                16 MiB (16 instances)
+L3 cache:                                64 MiB (2 instances)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-31
+
+               total        used        free      shared  buff/cache   available
+Mem:             249          21         100           0         127         227
+Swap:              7           0           7
+
+Docker version 29.7.2, build a7dcaa6
+Docker Compose version v5.5.0
+uv 0.9.3
+ripgrep 14.1.0
+
+REPOSITORY         TAG                                                DIGEST                                                                    IMAGE ID       CREATED       SIZE
+vllm/vllm-openai   nightly-647a76866b4559a74e27d1c6b55fbffe85c07ce4   sha256:7a46a81f0539b4a1b407fe2c29abbe0b130eeee4e4597f4ed357863af9e36086   26bd7f2d7d1c   9 days ago    25.7GB
+vllm/vllm-openai   v0.34.0                                            sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1   0372147e2b3d   2 weeks ago   25.7GB
+vllm/vllm-openai   nightly                                            sha256:179158818d8e62aed404395cb14895acb52455ba06c08819ebf3e4f3bda21c9b   20837203fe4f   2 weeks ago   25.6GB
+vllm/vllm-openai   latest                                             sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e   ce429874fcb2   4 weeks ago   25.1GB
+torch 2.14.1+cu130 cuda 13.0 NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (12, 0)
+faiss 1.16.0 chromadb 1.5.9 sentence-transformers 6.3.0

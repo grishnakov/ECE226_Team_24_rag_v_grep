@@ -1,0 +1,11 @@
+{
+ "V1": {
+  "embedder": "embeddinggemma2",
+  "mode": "dense"
+ },
+ "V2": {
+  "embedder": "embeddinggemma2",
+  "mode": "hybrid_rerank",
+  "alpha": null
+ }
+}

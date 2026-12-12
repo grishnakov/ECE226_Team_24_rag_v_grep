@@ -1,0 +1,153 @@
+{"sid": "s043", "verdict": "correct"}
+{"sid": "s144", "verdict": "correct"}
+{"sid": "s009", "verdict": "correct"}
+{"sid": "s017", "verdict": "partial", "note": "current rule claimed unstated; voltage lower-wins correct"}
+{"sid": "s099", "verdict": "correct", "note": "declines; related info clearly labelled"}
+{"sid": "s136", "verdict": "incorrect", "note": "claims STS can be enabled; manual says force-disabled"}
+{"sid": "s096", "verdict": "correct"}
+{"sid": "s097", "verdict": "incorrect", "note": "abstains"}
+{"sid": "s077", "verdict": "correct"}
+{"sid": "s091", "verdict": "correct"}
+{"sid": "s141", "verdict": "correct"}
+{"sid": "s075", "verdict": "correct"}
+{"sid": "s086", "verdict": "correct", "note": "start/stop levels location slightly off; key facts right"}
+{"sid": "s102", "verdict": "incorrect", "note": "battery instance 0 contradicts manual (239)"}
+{"sid": "s027", "verdict": "correct"}
+{"sid": "s142", "verdict": "incorrect", "note": "abstains"}
+{"sid": "s110", "verdict": "correct"}
+{"sid": "s037", "verdict": "correct"}
+{"sid": "s128", "verdict": "correct"}
+{"sid": "s090", "verdict": "correct"}
+{"sid": "s074", "verdict": "correct"}
+{"sid": "s059", "verdict": "correct"}
+{"sid": "s042", "verdict": "incorrect", "note": "gives 10 m as max; reference says not stated"}
+{"sid": "s139", "verdict": "partial", "note": "leads with wrong-FAQ fix (Switch On); correct Redetect given as alternative"}
+{"sid": "s103", "verdict": "incorrect", "note": "says 230V switchable on/off via RV-C; it is read-only"}
+{"sid": "s031", "verdict": "correct"}
+{"sid": "s098", "verdict": "correct"}
+{"sid": "s070", "verdict": "correct"}
+{"sid": "s050", "verdict": "correct"}
+{"sid": "s004", "verdict": "correct"}
+{"sid": "s079", "verdict": "incorrect", "note": "abstains"}
+{"sid": "s131", "verdict": "correct"}
+{"sid": "s076", "verdict": "correct"}
+{"sid": "s003", "verdict": "correct"}
+{"sid": "s105", "verdict": "correct"}
+{"sid": "s034", "verdict": "correct"}
+{"sid": "s068", "verdict": "correct"}
+{"sid": "s084", "verdict": "correct"}
+{"sid": "s025", "verdict": "correct"}
+{"sid": "s010", "verdict": "correct"}
+{"sid": "s124", "verdict": "correct"}
+{"sid": "s083", "verdict": "correct"}
+{"sid": "s140", "verdict": "incorrect", "note": "abstains"}
+{"sid": "s033", "verdict": "correct"}
+{"sid": "s108", "verdict": "correct"}
+{"sid": "s039", "verdict": "correct"}
+{"sid": "s007", "verdict": "correct"}
+{"sid": "s058", "verdict": "correct"}
+{"sid": "s132", "verdict": "correct"}
+{"sid": "s121", "verdict": "correct"}
+{"sid": "s054", "verdict": "correct"}
+{"sid": "s005", "verdict": "correct", "note": "no browser/IP detail, but local network access stated"}
+{"sid": "s100", "verdict": "correct"}
+{"sid": "s036", "verdict": "correct"}
+{"sid": "s147", "verdict": "correct"}
+{"sid": "s125", "verdict": "correct"}
+{"sid": "s126", "verdict": "correct"}
+{"sid": "s107", "verdict": "correct"}
+{"sid": "s114", "verdict": "correct"}
+{"sid": "s002", "verdict": "partial", "note": "voltage: says BMS overrides, omits lower-of-two rule"}
+{"sid": "s093", "verdict": "correct"}
+{"sid": "s063", "verdict": "correct"}
+{"sid": "s048", "verdict": "correct"}
+{"sid": "s133", "verdict": "correct"}
+{"sid": "s020", "verdict": "partial", "note": "omits required power-cycle step after reset"}
+{"sid": "s057", "verdict": "correct"}
+{"sid": "s016", "verdict": "correct"}
+{"sid": "s089", "verdict": "correct"}
+{"sid": "s062", "verdict": "correct"}
+{"sid": "s104", "verdict": "correct"}
+{"sid": "s040", "verdict": "correct"}
+{"sid": "s137", "verdict": "correct"}
+{"sid": "s038", "verdict": "correct"}
+{"sid": "s067", "verdict": "incorrect", "note": "abstains"}
+{"sid": "s035", "verdict": "correct", "note": "omits start/stop level menu; relay and path correct"}
+{"sid": "s095", "verdict": "correct", "note": "declines; lists cable lengths only as related info"}
+{"sid": "s111", "verdict": "correct"}
+{"sid": "s006", "verdict": "incorrect", "note": "abstains"}
+{"sid": "s150", "verdict": "correct"}
+{"sid": "s143", "verdict": "correct"}
+{"sid": "s024", "verdict": "correct"}
+{"sid": "s065", "verdict": "correct"}
+{"sid": "s135", "verdict": "correct"}
+{"sid": "s073", "verdict": "correct"}
+{"sid": "s008", "verdict": "correct"}
+{"sid": "s052", "verdict": "correct"}
+{"sid": "s138", "verdict": "correct"}
+{"sid": "s115", "verdict": "correct"}
+{"sid": "s032", "verdict": "correct"}
+{"sid": "s023", "verdict": "incorrect", "note": "says VE.Bus BMS V1; reference says lead-acid only"}
+{"sid": "s013", "verdict": "correct"}
+{"sid": "s127", "verdict": "partial", "note": "omits enabling NMEA2000-out"}
+{"sid": "s129", "verdict": "partial", "note": "puts 'Gateway' as widget name; device selection wrong"}
+{"sid": "s019", "verdict": "correct"}
+{"sid": "s134", "verdict": "correct"}
+{"sid": "s071", "verdict": "correct"}
+{"sid": "s092", "verdict": "correct"}
+{"sid": "s119", "verdict": "correct"}
+{"sid": "s088", "verdict": "correct"}
+{"sid": "s145", "verdict": "correct"}
+{"sid": "s120", "verdict": "correct"}
+{"sid": "s046", "verdict": "correct"}
+{"sid": "s072", "verdict": "correct"}
+{"sid": "s148", "verdict": "correct"}
+{"sid": "s122", "verdict": "correct"}
+{"sid": "s014", "verdict": "correct"}
+{"sid": "s049", "verdict": "correct"}
+{"sid": "s051", "verdict": "correct"}
+{"sid": "s080", "verdict": "correct"}
+{"sid": "s045", "verdict": "correct"}
+{"sid": "s066", "verdict": "correct"}
+{"sid": "s012", "verdict": "incorrect", "note": "abstains"}
+{"sid": "s113", "verdict": "incorrect", "note": "abstains"}
+{"sid": "s123", "verdict": "correct"}
+{"sid": "s026", "verdict": "correct"}
+{"sid": "s149", "verdict": "correct"}
+{"sid": "s015", "verdict": "correct"}
+{"sid": "s018", "verdict": "correct", "note": "omits start/stop level menu; relay and path correct"}
+{"sid": "s087", "verdict": "correct"}
+{"sid": "s055", "verdict": "correct"}
+{"sid": "s109", "verdict": "correct"}
+{"sid": "s041", "verdict": "correct"}
+{"sid": "s106", "verdict": "correct"}
+{"sid": "s030", "verdict": "correct"}
+{"sid": "s151", "verdict": "correct"}
+{"sid": "s056", "verdict": "correct"}
+{"sid": "s117", "verdict": "incorrect", "note": "abstains"}
+{"sid": "s118", "verdict": "incorrect", "note": "says Garmin works; omits Navico no-router condition"}
+{"sid": "s047", "verdict": "correct"}
+{"sid": "s146", "verdict": "correct"}
+{"sid": "s152", "verdict": "incorrect", "note": "abstains"}
+{"sid": "s085", "verdict": "correct"}
+{"sid": "s053", "verdict": "correct", "note": "omits start/stop level menu; relay and path correct"}
+{"sid": "s000", "verdict": "correct"}
+{"sid": "s029", "verdict": "incorrect", "note": "abstains"}
+{"sid": "s130", "verdict": "correct"}
+{"sid": "s060", "verdict": "correct"}
+{"sid": "s001", "verdict": "correct", "note": "omits start/stop level menu; relay and path correct"}
+{"sid": "s094", "verdict": "incorrect", "note": "abstains"}
+{"sid": "s069", "verdict": "correct", "note": "manual example is tank sender; reference says alternator sensor"}
+{"sid": "s078", "verdict": "correct"}
+{"sid": "s064", "verdict": "correct"}
+{"sid": "s112", "verdict": "correct"}
+{"sid": "s082", "verdict": "correct"}
+{"sid": "s061", "verdict": "correct"}
+{"sid": "s011", "verdict": "correct"}
+{"sid": "s044", "verdict": "correct"}
+{"sid": "s081", "verdict": "correct"}
+{"sid": "s116", "verdict": "incorrect", "note": "abstains"}
+{"sid": "s101", "verdict": "correct"}
+{"sid": "s022", "verdict": "correct"}
+{"sid": "s021", "verdict": "correct"}
+{"sid": "s028", "verdict": "correct"}

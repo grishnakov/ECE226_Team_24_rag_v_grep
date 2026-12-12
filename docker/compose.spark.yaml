@@ -1,0 +1,355 @@
+name: rag226
+
+x-service: &service
+  init: true
+  ipc: host
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: 1
+            capabilities: [gpu]
+  logging:
+    driver: json-file
+    options: {max-size: 20m, max-file: "2"}
+
+x-env: &env
+  HF_HUB_OFFLINE: "1"
+  TRANSFORMERS_OFFLINE: "1"
+  VLLM_ENGINE_READY_TIMEOUT_S: "3600"
+  HF_HOME: /cache/huggingface
+  VLLM_CACHE_ROOT: /cache/vllm
+  TORCHINDUCTOR_CACHE_DIR: /cache/torchinductor
+  TRITON_CACHE_DIR: /cache/triton
+  CUDA_CACHE_PATH: /cache/cuda
+  FLASHINFER_WORKSPACE_BASE: /cache/flashinfer
+  VLLM_FLASHINFER_AUTOTUNE_CACHE_DIR: /cache/flashinfer-autotune
+
+services:
+  qwen27:
+    <<: *service
+    profiles: [qwen27]
+    image: vllm/vllm-openai:v0.34.0
+    container_name: rag-qwen27
+    mem_limit: 50g
+    memswap_limit: 50g
+    ports: ["127.0.0.1:8101:8000"]
+    environment: *env
+    volumes:
+      - ${RAG_MODELS:?set RAG_MODELS}/Qwen3.8-27B-NVFP4:/models/m:ro
+      - ${RAG_CACHE:?set RAG_CACHE}/qwen27:/cache
+    command:
+      - '/models/m'
+      - '--served-model-name=qwen27'
+      - '--host=0.0.0.0'
+      - '--port=8000'
+      - '--max-model-len=131072'
+      - '--max-num-seqs=16'
+      - '--max-num-batched-tokens=8192'
+      - '--gpu-memory-utilization=0.38'
+      - '--kv-cache-dtype=fp8_e4m3'
+      - '--language-model-only'
+      - '--enable-prefix-caching'
+      - '--enable-prompt-tokens-details'
+      - '--reasoning-parser=qwen3'
+      - '--enable-auto-tool-choice'
+      - '--tool-call-parser=qwen3_coder'
+      - '--default-chat-template-kwargs={"enable_thinking":false}'
+      - '--speculative-config={"method":"mtp","num_speculative_tokens":3}'
+      - '--seed=0'
+
+  lfm3:
+    <<: *service
+    profiles: [lfm3]
+    build: ./lfm3
+    image: rag226-vllm-lfm3:v0.33.0
+    container_name: rag-lfm3
+    mem_limit: 16g
+    memswap_limit: 16g
+    ports: ["127.0.0.1:8102:8000"]
+    environment: *env
+    volumes:
+      - ${RAG_MODELS:?set RAG_MODELS}/LFM3-1.7B-NVFP4:/models/m:ro
+      - ${RAG_CACHE:?set RAG_CACHE}/lfm3:/cache
+    command:
+      - '/models/m'
+      - '--served-model-name=lfm3'
+      - '--host=0.0.0.0'
+      - '--port=8000'
+      - '--max-model-len=65536'
+      - '--max-num-seqs=16'
+      - '--max-num-batched-tokens=8192'
+      - '--gpu-memory-utilization=0.11'
+      - '--enable-prefix-caching'
+      - '--enable-prompt-tokens-details'
+      - '--reasoning-parser=qwen3'
+      - '--enable-auto-tool-choice'
+      - '--tool-call-parser=qwen3_coder'
+      - '--seed=0'
+
+  qwen35-0p8b:
+    <<: *service
+    profiles: [qwen35-0p8b]
+    image: vllm/vllm-openai:v0.34.0
+    container_name: rag-qwen35-0p8b
+    mem_limit: 16g
+    memswap_limit: 16g
+    ports: ["127.0.0.1:${SMALL_PORT:-8103}:8000"]
+    environment: *env
+    volumes:
+      - ${RAG_MODELS:?set RAG_MODELS}/Qwen3.5-0.8B:/models/m:ro
+      - ${RAG_CACHE:?set RAG_CACHE}/small:/cache
+    command:
+      - '/models/m'
+      - '--served-model-name=qwen35-0p8b'
+      - '--host=0.0.0.0'
+      - '--port=8000'
+      - '--max-model-len=32768'
+      - '--max-num-seqs=16'
+      - '--max-num-batched-tokens=8192'
+      - '--gpu-memory-utilization=0.10'
+      - '--kv-cache-memory=4000000000'
+      - '--enable-prefix-caching'
+      - '--enable-prompt-tokens-details'
+      - '--enable-auto-tool-choice'
+      - '--seed=0'
+      - '--language-model-only'
+      - '--tool-call-parser=qwen3_coder'
+      - '--reasoning-parser=qwen3'
+
+  qwen35-2b:
+    <<: *service
+    profiles: [qwen35-2b]
+    image: vllm/vllm-openai:v0.34.0
+    container_name: rag-qwen35-2b
+    mem_limit: 16g
+    memswap_limit: 16g
+    ports: ["127.0.0.1:${SMALL_PORT:-8103}:8000"]
+    environment: *env
+    volumes:
+      - ${RAG_MODELS:?set RAG_MODELS}/Qwen3.5-2B:/models/m:ro
+      - ${RAG_CACHE:?set RAG_CACHE}/small:/cache
+    command:
+      - '/models/m'
+      - '--served-model-name=qwen35-2b'
+      - '--host=0.0.0.0'
+      - '--port=8000'
+      - '--max-model-len=32768'
+      - '--max-num-seqs=16'
+      - '--max-num-batched-tokens=8192'
+      - '--gpu-memory-utilization=0.10'
+      - '--kv-cache-memory=4000000000'
+      - '--enable-prefix-caching'
+      - '--enable-prompt-tokens-details'
+      - '--enable-auto-tool-choice'
+      - '--seed=0'
+      - '--language-model-only'
+      - '--tool-call-parser=qwen3_coder'
+      - '--reasoning-parser=qwen3'
+
+  qwen35-4b:
+    <<: *service
+    profiles: [qwen35-4b]
+    image: vllm/vllm-openai:v0.34.0
+    container_name: rag-qwen35-4b
+    mem_limit: 16g
+    memswap_limit: 16g
+    ports: ["127.0.0.1:${SMALL_PORT:-8103}:8000"]
+    environment: *env
+    volumes:
+      - ${RAG_MODELS:?set RAG_MODELS}/Qwen3.5-4B:/models/m:ro
+      - ${RAG_CACHE:?set RAG_CACHE}/small:/cache
+    command:
+      - '/models/m'
+      - '--served-model-name=qwen35-4b'
+      - '--host=0.0.0.0'
+      - '--port=8000'
+      - '--max-model-len=32768'
+      - '--max-num-seqs=16'
+      - '--max-num-batched-tokens=8192'
+      - '--gpu-memory-utilization=0.10'
+      - '--kv-cache-memory=4000000000'
+      - '--enable-prefix-caching'
+      - '--enable-prompt-tokens-details'
+      - '--enable-auto-tool-choice'
+      - '--seed=0'
+      - '--language-model-only'
+      - '--tool-call-parser=qwen3_coder'
+      - '--reasoning-parser=qwen3'
+
+  qwen35-4b-raftt:
+    <<: *service
+    profiles: [qwen35-4b-raftt]
+    image: vllm/vllm-openai:v0.34.0
+    container_name: rag-qwen35-4b-raftt
+    mem_limit: 16g
+    memswap_limit: 16g
+    ports: ["127.0.0.1:${SMALL_PORT:-8103}:8000"]
+    environment: *env
+    volumes:
+      - ${RAG_MODELS:?set RAG_MODELS}/Qwen3.5-4B-RAFTT:/models/m:ro
+      - ${RAG_CACHE:?set RAG_CACHE}/small:/cache
+    command:
+      - '/models/m'
+      - '--served-model-name=qwen35-4b-raftt'
+      - '--host=0.0.0.0'
+      - '--port=8000'
+      - '--max-model-len=32768'
+      - '--max-num-seqs=16'
+      - '--max-num-batched-tokens=8192'
+      - '--gpu-memory-utilization=0.10'
+      - '--kv-cache-memory=4000000000'
+      - '--enable-prefix-caching'
+      - '--enable-prompt-tokens-details'
+      - '--enable-auto-tool-choice'
+      - '--seed=0'
+      - '--language-model-only'
+      - '--tool-call-parser=qwen3_coder'
+      - '--reasoning-parser=qwen3'
+
+  gemma4-e2b:
+    <<: *service
+    profiles: [gemma4-e2b]
+    image: vllm/vllm-openai:v0.34.0
+    container_name: rag-gemma4-e2b
+    mem_limit: 16g
+    memswap_limit: 16g
+    ports: ["127.0.0.1:${SMALL_PORT:-8103}:8000"]
+    environment: *env
+    volumes:
+      - ${RAG_MODELS:?set RAG_MODELS}/gemma-4-E2B-it:/models/m:ro
+      - ${RAG_CACHE:?set RAG_CACHE}/small:/cache
+    command:
+      - '/models/m'
+      - '--served-model-name=gemma4-e2b'
+      - '--host=0.0.0.0'
+      - '--port=8000'
+      - '--max-model-len=32768'
+      - '--max-num-seqs=16'
+      - '--max-num-batched-tokens=8192'
+      - '--gpu-memory-utilization=0.10'
+      - '--kv-cache-memory=4000000000'
+      - '--enable-prefix-caching'
+      - '--enable-prompt-tokens-details'
+      - '--enable-auto-tool-choice'
+      - '--seed=0'
+      - '--language-model-only'
+      - '--tool-call-parser=gemma4'
+      - '--reasoning-parser=gemma4'
+
+  granite41-3b:
+    <<: *service
+    profiles: [granite41-3b]
+    image: vllm/vllm-openai:v0.34.0
+    container_name: rag-granite41-3b
+    mem_limit: 16g
+    memswap_limit: 16g
+    ports: ["127.0.0.1:${SMALL_PORT:-8103}:8000"]
+    environment: *env
+    volumes:
+      - ${RAG_MODELS:?set RAG_MODELS}/granite-4.1-3b:/models/m:ro
+      - ${RAG_CACHE:?set RAG_CACHE}/small:/cache
+    command:
+      - '/models/m'
+      - '--served-model-name=granite41-3b'
+      - '--host=0.0.0.0'
+      - '--port=8000'
+      - '--max-model-len=32768'
+      - '--max-num-seqs=16'
+      - '--max-num-batched-tokens=8192'
+      - '--gpu-memory-utilization=0.10'
+      - '--kv-cache-memory=4000000000'
+      - '--enable-prefix-caching'
+      - '--enable-prompt-tokens-details'
+      - '--enable-auto-tool-choice'
+      - '--seed=0'
+      - '--tool-call-parser=granite4'
+
+  lfm25-1p2b:
+    <<: *service
+    profiles: [lfm25-1p2b]
+    image: vllm/vllm-openai:v0.34.0
+    container_name: rag-lfm25-1p2b
+    mem_limit: 16g
+    memswap_limit: 16g
+    ports: ["127.0.0.1:${SMALL_PORT:-8103}:8000"]
+    environment: *env
+    volumes:
+      - ${RAG_MODELS:?set RAG_MODELS}/LFM2.5-1.2B-Instruct:/models/m:ro
+      - ${RAG_CACHE:?set RAG_CACHE}/small:/cache
+    command:
+      - '/models/m'
+      - '--served-model-name=lfm25-1p2b'
+      - '--host=0.0.0.0'
+      - '--port=8000'
+      - '--max-model-len=32768'
+      - '--max-num-seqs=16'
+      - '--max-num-batched-tokens=8192'
+      - '--gpu-memory-utilization=0.10'
+      - '--kv-cache-memory=4000000000'
+      - '--enable-prefix-caching'
+      - '--enable-prompt-tokens-details'
+      - '--enable-auto-tool-choice'
+      - '--seed=0'
+      - '--tool-call-parser=lfm2'
+
+  lfm25-raft-p100:
+    <<: *service
+    profiles: [lfm25-raft-p100]
+    image: vllm/vllm-openai:v0.34.0
+    container_name: rag-lfm25-raft-p100
+    mem_limit: 16g
+    memswap_limit: 16g
+    ports: ["127.0.0.1:${SMALL_PORT:-8103}:8000"]
+    environment: *env
+    volumes:
+      - ${RAG_MODELS:?set RAG_MODELS}/LFM2.5-1.2B-RAFT-P100:/models/m:ro
+      - ${RAG_CACHE:?set RAG_CACHE}/small:/cache
+    command:
+      - '/models/m'
+      - '--served-model-name=lfm25-raft-p100'
+      - '--host=0.0.0.0'
+      - '--port=8000'
+      - '--max-model-len=32768'
+      - '--max-num-seqs=16'
+      - '--max-num-batched-tokens=8192'
+      - '--gpu-memory-utilization=0.10'
+      - '--kv-cache-memory=4000000000'
+      - '--enable-prefix-caching'
+      - '--enable-prompt-tokens-details'
+      - '--enable-auto-tool-choice'
+      - '--seed=0'
+      - '--tool-call-parser=lfm2'
+
+  inkling2-mini:
+    <<: *service
+    profiles: [inkling2-mini]
+    image: vllm/vllm-openai:nightly-647a76866b4559a74e27d1c6b55fbffe85c07ce4
+    container_name: rag-inkling2-mini
+    mem_limit: 32g
+    memswap_limit: 32g
+    ports: ["127.0.0.1:${SMALL_PORT:-8103}:8000"]
+    environment: *env
+    volumes:
+      - ${RAG_MODELS:?set RAG_MODELS}/Inkling-2-Mini:/models/m:ro
+      - ${RAG_CACHE:?set RAG_CACHE}/inkling2-mini:/cache
+    command:
+      - '/models/m'
+      - '--served-model-name=inkling2-mini'
+      - '--host=0.0.0.0'
+      - '--port=8000'
+      - '--max-model-len=32768'
+      - '--max-num-seqs=16'
+      - '--max-num-batched-tokens=2048'
+      - '--gpu-memory-utilization=0.22'
+      - '--kv-cache-memory=6500000000'
+      - '--enable-prefix-caching'
+      - '--enable-prompt-tokens-details'
+      - '--enable-auto-tool-choice'
+      - '--seed=0'
+      - '--language-model-only'
+      - '--tool-call-parser=inkling'
+      - '--reasoning-parser=inkling'
+      - '--default-chat-template-kwargs={"reasoning_effort":"none"}'
+      - '--speculative-config={"method":"dspark","num_speculative_tokens":7,"draft_sample_method":"probabilistic"}'
